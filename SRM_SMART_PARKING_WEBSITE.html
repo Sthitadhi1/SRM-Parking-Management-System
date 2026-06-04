@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SRM Smart Campus Parking</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      color: #14213d;
+      background: #f5f7fb;
+    }
+    header {
+      background: #12345b;
+      color: white;
+      padding: 28px 20px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 22px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; gap: 14px; align-items: center; }
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: #f4b41a;
+      color: #12345b;
+      font-size: 28px;
+      font-weight: 900;
+    }
+    h1 { margin: 0; font-size: clamp(28px, 4vw, 48px); line-height: 1.04; }
+    .college { color: #f4b41a; font-weight: 800; margin: 0 0 6px; }
+    .subtitle { margin: 14px 0 0; max-width: 780px; color: #dcecff; line-height: 1.55; }
+    .status {
+      border: 1px solid rgba(255,255,255,.24);
+      background: rgba(255,255,255,.10);
+      border-radius: 8px;
+      padding: 14px 18px;
+      min-width: 220px;
+    }
+    .status small { display: block; color: #dcecff; font-weight: 800; }
+    .status strong { color: #f4b41a; font-size: 24px; }
+    main { padding: 22px 20px 30px; }
+    .grid { display: grid; gap: 14px; }
+    .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card {
+      background: white;
+      border: 1px solid #dbe3ef;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(18, 52, 91, .08);
+    }
+    .metric-label { color: #64748b; font-size: 12px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
+    .metric-value { margin: 8px 0 4px; font-size: 34px; font-weight: 950; color: #14213d; }
+    .metric-detail { color: #64748b; font-size: 14px; }
+    .section-title { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .section-title h2 { margin: 0; color: #12345b; }
+    .live { background: #f4b41a; color: #14213d; border-radius: 6px; padding: 7px 12px; font-weight: 900; font-size: 12px; }
+    .map { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .zone { border: 1px solid #dbe3ef; border-radius: 8px; padding: 14px; background: #fff; }
+    .zone-name {
+      min-height: 46px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .ok { background: #dcfce7; color: #15803d; }
+    .mid { background: #fef3c7; color: #b45309; }
+    .high { background: #ffe4e6; color: #be123c; }
+    .bar { height: 9px; background: #e8eef7; border-radius: 999px; overflow: hidden; margin: 11px 0; }
+    .fill { height: 100%; border-radius: 999px; }
+    .fill.ok { background: #22c55e; }
+    .fill.mid { background: #f59e0b; }
+    .fill.high { background: #f43f5e; }
+    .zone-meta { display: flex; justify-content: space-between; gap: 10px; color: #64748b; font-size: 13px; }
+    .portals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .portal h3, .ai h3 { margin: 0 0 10px; color: #12345b; }
+    .portal ul { margin: 0; padding-left: 18px; color: #475569; line-height: 1.85; }
+    .two { grid-template-columns: 1.1fr .9fr; }
+    .chart { display: grid; gap: 10px; }
+    .row { display: grid; grid-template-columns: 165px 1fr 50px; gap: 10px; align-items: center; font-size: 14px; }
+    .track { height: 16px; background: #edf2f7; border-radius: 999px; overflow: hidden; }
+    .track span { display: block; height: 100%; background: #00a6d6; border-radius: 999px; }
+    .ai-list { display: grid; gap: 10px; }
+    .ai {
+      border-left: 5px solid #00a6d6;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .ai strong { font-size: 28px; color: #14213d; }
+    footer {
+      margin-top: 18px;
+      background: #14213d;
+      color: white;
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 900px) {
+      .metrics, .map, .portals, .two { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .metrics, .map, .portals, .two { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div>
+        <div class="brand">
+          <div class="logo">P</div>
+          <div>
+            <p class="college">SRM Institute of Science and Technology</p>
+            <h1>AI-Driven Smart Campus Parking</h1>
+          </div>
+        </div>
+        <p class="subtitle">Live allocation, QR access, ANPR security, EV charging, IoT gates, and ML congestion prediction for a realistic SRMIST smart campus parking ecosystem.</p>
+      </div>
+      <div class="status">
+        <small>AI STATUS</small>
+        <strong>READY</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="grid metrics">
+      <div class="card"><div class="metric-label">Campus Vehicles</div><div class="metric-value">1284</div><div class="metric-detail">Students, faculty, visitors</div></div>
+      <div class="card"><div class="metric-label">Slots Occupied</div><div class="metric-value">1145</div><div class="metric-detail">65.9% campus load</div></div>
+      <div class="card"><div class="metric-label">Active Passes</div><div class="metric-value">812</div><div class="metric-detail">QR/RFID enabled</div></div>
+      <div class="card"><div class="metric-label">Security Alerts</div><div class="metric-value">3</div><div class="metric-detail">Today at SRM gates</div></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><h2>SRM Campus Parking Map</h2><span class="live">LIVE</span></div>
+      <div id="zones" class="grid map"></div>
+    </section>
+
+    <section class="grid portals">
+      <div class="card portal"><h3>Student Portal</h3><ul><li>Register vehicle</li><li>Reserve smart slot</li><li>Generate QR pass</li></ul></div>
+      <div class="card portal"><h3>Faculty Access</h3><ul><li>Priority allocation</li><li>Reserved zones</li><li>Fast gate entry</li></ul></div>
+      <div class="card portal"><h3>Security Console</h3><ul><li>ANPR verification</li><li>QR scanning</li><li>Blacklist alerts</li></ul></div>
+      <div class="card portal"><h3>Visitor Pass</h3><ul><li>Temporary pass</li><li>Main gate routing</li><li>Digital identity</li></ul></div>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <div class="section-title"><h2>Peak Hour Prediction</h2></div>
+        <div id="chart" class="chart"></div>
+      </div>
+      <div class="card">
+        <div class="section-title"><h2>AI Recommendations</h2></div>
+        <div class="ai-list">
+          <div class="ai"><h3>Engineering Block Parking</h3><strong>78.4%</strong><p>Peak window: 08:15-09:30</p><p>Open Tech Park overflow after 85%.</p></div>
+          <div class="ai"><h3>Hostel Parking</h3><strong>84.2%</strong><p>Peak window: 16:10-17:20</p><p>Route bikes through Hostel Gate.</p></div>
+          <div class="ai"><h3>EV Charging Parking</h3><strong>68.0%</strong><p>Peak window: 10:00-12:00</p><p>Reserve 4 chargers for priority access.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Smart notifications enabled for pass expiry, unauthorized parking, and EV charging.</strong>
+      <span>Main Gate | Hostel Gate | Academic Block | Tech Park | Medical Gate</span>
+    </footer>
+  </main>
+
+  <script>
+    const zones = [
+      ["Engineering Block Parking", 220, 138, "Academic Block Gate"],
+      ["Medical College Parking", 160, 94, "Medical Gate"],
+      ["Faculty Reserved Parking", 120, 81, "Main Gate"],
+      ["Hostel Parking", 280, 201, "Hostel Gate"],
+      ["Tech Park Parking", 190, 106, "Tech Park Gate"],
+      ["Visitor Parking", 80, 37, "Main Gate"],
+      ["EV Charging Parking", 36, 18, "Main Gate"],
+      ["Two-Wheeler Parking", 520, 344, "Hostel Gate"],
+      ["Four-Wheeler Parking", 210, 126, "Main Gate"]
+    ];
+
+    function tone(percent) {
+      if (percent > 75) return "high";
+      if (percent > 60) return "mid";
+      return "ok";
+    }
+
+    function render() {
+      const zoneRoot = document.getElementById("zones");
+      const chartRoot = document.getElementById("chart");
+      zoneRoot.innerHTML = "";
+      chartRoot.innerHTML = "";
+
+      zones.forEach((zone, index) => {
+        const drift = index % 2 === 0 ? Math.random() * 1.2 : -Math.random() * .8;
+        zone[2] = Math.max(10, Math.min(zone[1] - 2, Math.round(zone[2] + drift)));
+        const [name, capacity, occupied, gate] = zone;
+        const available = capacity - occupied;
+        const percent = Math.round((occupied / capacity) * 1000) / 10;
+        const cls = tone(percent);
+
+        const card = document.createElement("div");
+        card.className = "zone";
+        card.innerHTML = `
+          <div class="zone-name ${cls}">${name.replace(" Parking", "")}</div>
+          <div class="bar"><div class="fill ${cls}" style="width:${percent}%"></div></div>
+          <div class="zone-meta"><strong>${available} free</strong><span>${percent}%</span></div>
+          <div class="zone-meta" style="margin-top:8px;"><span>${gate}</span><span>${name.includes("EV") ? "EV" : "SRM"}</span></div>
+        `;
+        zoneRoot.appendChild(card);
+
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = `
+          <strong>${name.replace(" Parking", "").replace("Engineering Block", "Engg")}</strong>
+          <div class="track"><span style="width:${percent}%"></span></div>
+          <span>${percent}%</span>
+        `;
+        chartRoot.appendChild(row);
+      });
+    }
+
+    render();
+    setInterval(render, 3500);
+  </script>
+</body>
+</html>

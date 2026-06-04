@@ -1,0 +1,19 @@
+target/
+frontend/node_modules/
+frontend/dist/
+ai-engine/.venv/
+ai-engine/__pycache__/
+ai-engine/app/__pycache__/
+ai-engine/models/*.joblib
+ai-engine/data/*.csv
+.idea/
+.vscode/
+*.iml
+
+# Local configuration
+*.env
+application-local.properties
+
+# OS files
+.DS_Store
+Thumbs.db
